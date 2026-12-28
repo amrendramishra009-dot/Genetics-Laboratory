@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this teaching resource, please cite it as below."
+type: software
+title: "Genetics Laboratory: Interactive Labs"
+abstract: "Interactive web pages for undergraduate genetics practicals: karyotype preparation, human karyotyping and a chromosome guide. Developed with AI assistance (Claude, Anthropic)."
+authors:
+  - family-names: "Mishra"
+    given-names: "Amrendra"
+    affiliation: "GITAM University"
+version: "1.0"
+date-released: "2026-12-28"
+keywords:
+  - "genetics"
+  - "karyotyping"
+  - "chromosomes"
+  - "G-banding"
+  - "undergraduate teaching"
+  - "interactive simulation"
+url: "https://amrendramishra009-dot.github.io/Genetics-Laboratory/"
+repository-code: "https://github.com/amrendramishra009-dot/Genetics-Laboratory"

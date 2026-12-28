@@ -26,11 +26,21 @@ Free, simple web pages for undergraduate genetics practicals. Each experiment ha
 
 ## How to use
 
-Open the GitHub Pages link for this repository and choose a page, or download all the files into one folder and open `index.html` in any modern browser. The pages need no installation and work offline, on a phone or a computer. Nothing is collected.
+Open [the web page](https://amrendramishra009-dot.github.io/Genetics-Laboratory/) and choose a page, or download all the files into one folder and open `index.html` in any modern browser. The pages need no installation and work offline, on a phone or a computer. Nothing is collected.
 
 ## Note for teachers
 
 For teaching only, not for diagnosis. Chromosomes are drawn from the G-band positions of the human reference genome (GRCh38, UCSC Genome Browser); they are not photographs. The cases are invented teaching examples, not real patients.
+
+## How to cite
+
+Mishra, A. (2026). *Genetics Laboratory: Interactive Labs* (Version 1.0) [Educational software]. GitHub. https://amrendramishra009-dot.github.io/Genetics-Laboratory/
+
+On GitHub, you can also click **Cite this repository** on the right side of the page to copy the citation in APA or BibTeX format.
+
+## Acknowledgement
+
+Developed with AI assistance (Claude, Anthropic).
 
 ## Copyright
 
