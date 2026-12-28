@@ -6,6 +6,12 @@ Free, simple web pages for undergraduate genetics practicals. Each experiment ha
 
 `index.html` is the home page, with links to every page.
 
+**`karyotype_preparation.html` – How a Karyotype Is Prepared**
+- Nine animated steps: blood collection, PHA, culture, colcemid, hypotonic KCl, fixing, dropping, G-banding and viewing
+- The bench work and the inside of the cell are shown side by side, with what to do and why it works
+- Change PHA, colcemid, KCl or trypsin and see how the final slide changes
+- Reagent table, common questions, safety notes and a short quiz
+
 **`karyotyping.html` – Human Karyotyping**
 - Sort 12 chromosomes (Starter) or the whole cell (Full), by clicking or dragging
 - Get feedback on size, centromere position and bands after a wrong choice, and up to three hints
