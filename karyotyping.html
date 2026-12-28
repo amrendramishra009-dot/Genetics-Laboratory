@@ -50,6 +50,7 @@ footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-
 .small{font-size:.88rem}
 @media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body{padding:12px}.panel{padding:12px}.krow{gap:6px}.ex{grid-template-columns:minmax(0,1fr)}.xp{grid-template-columns:repeat(8,minmax(0,1fr))}.pick{grid-template-columns:76px minmax(0,1fr)}.pad{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:760px){#key thead{display:none}#key tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}#key td{display:block;border:0;padding:1px 0}#key td[data-l]::before{content:attr(data-l) ": ";color:var(--text)}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -61,7 +62,7 @@ footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-
 <main>
   <div class="panel" style="margin-top:14px">
     <div class="row" style="margin-top:0">
-      <label for="case"><b>Case</b></label><select id="case"></select><button id="rand">Mystery case</button>
+      <label for="case"><b>Case</b></label><select id="case"></select><button id="rand">Pick a basic case for me</button>
     </div>
     <div class="row" style="margin-bottom:0">
       <button data-mode="s" aria-pressed="true">Starter: sort 12</button><button data-mode="f" aria-pressed="false">Full: sort all</button>
@@ -69,6 +70,19 @@ footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-
     </div>
     <p id="story" class="msg"></p>
   </div>
+
+  <details class="panel">
+    <summary style="cursor:pointer"><b>New to this? Six words to know</b></summary>
+    <ul style="margin-top:10px">
+      <li><b>Chromosome pair:</b> two copies of the same chromosome, one from each parent</li>
+      <li><b>Karyotype:</b> all the chromosomes of a cell, arranged in order</li>
+      <li><b>Trisomy:</b> three copies of a chromosome instead of two</li>
+      <li><b>Deletion:</b> a piece of a chromosome is missing</li>
+      <li><b>Translocation:</b> a piece has moved to a different chromosome</li>
+      <li><b>Syndrome:</b> a group of features that often occur together</li>
+    </ul>
+    <p style="margin-top:8px"><b>Why does the number change?</b> When eggs and sperm form, each chromosome pair should separate. Sometimes a pair stays together, so the egg or sperm gets one chromosome too many or too few. This is called <b>nondisjunction</b>.</p>
+  </details>
 
   <div class="lab">
     <div class="panel">
@@ -98,6 +112,12 @@ footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-
     <div id="dxq" hidden></div>
     <div id="dxr" aria-live="polite"></div>
   </div>
+
+  <details class="panel" id="key">
+    <summary style="cursor:pointer"><b>Key to all 13 cases (contains the answers: try the cases first)</b></summary>
+    <p style="margin:10px 0">You do not need to memorise these conditions. Look at what changed in the chromosomes. The patients are invented.</p>
+    <div class="tw"><table><thead><tr><th>Case</th><th>Name</th><th>What changed</th><th>Karyotype</th></tr></thead><tbody id="keyb"></tbody></table></div>
+  </details>
 
   <div class="panel">
     <h2>Chromosome explorer</h2>
@@ -154,13 +174,13 @@ footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-
     <table>
       <tr><th>Can show</th><th>Cannot show</th></tr>
       <tr><td>Extra or missing chromosomes</td><td>Single-gene changes, such as sickle cell anaemia</td></tr>
-      <tr><td>Large deletions and duplications (more than about 5–10 Mb)</td><td>Small deletions: these need FISH or a microarray</td></tr>
+      <tr><td>Large deletions and duplications (more than about 5–10 Mb)</td><td>Very small missing pieces: these need other DNA tests</td></tr>
       <tr><td>Translocations, including balanced ones</td><td>Changes in only a few cells, which are easy to miss</td></tr>
     </table>
   </div>
 
   <div class="panel"><h2>Test yourself</h2><div id="quiz"></div><p id="score" class="msg" aria-live="polite">Answer all six questions.</p></div>
-  <details class="panel small"><summary><b>Teacher’s notes: what is simplified</b></summary><p style="margin-top:8px">Chromosomes are drawn by computer from the G-band positions of the human reference genome (GRCh38, UCSC Genome Browser). They are not photographs. Real chromosomes vary more in length, overlap more and have less clear bands. Each case shows one cell; laboratories usually examine about 20. Cases are invented teaching examples of well-known conditions, not real patients. In the Robertsonian cases, the joined chromosome is placed with 14, which is the usual convention.</p></details>
+  <details class="panel small"><summary><b>Teacher’s notes: what is simplified</b></summary><p style="margin-top:8px">Chromosomes are drawn by computer from the G-band positions of the human reference genome (GRCh38, UCSC Genome Browser). They are not photographs. Real chromosomes vary more in length, overlap more and have less clear bands. Each case shows one cell; laboratories usually examine about 20. The patients are invented, but the conditions are standard textbook examples. Cases 12 and 13 show a Robertsonian translocation between 14 and 21; the joined chromosome is placed with 14, which is the usual convention. In the carrier, the lost short arms carry only rRNA genes that other chromosomes also have.</p></details>
 </main>
 <footer>© 2026 Dr. Amrendra Mishra, GITAM University</footer>
 
@@ -233,24 +253,29 @@ const LM={1:'The largest. A grey block of heterochromatin sits just below the ce
 22:'Small like 21, but mostly light, with only a faint grey band in the q arm.',
 X:'Medium size. One dark band in the middle of each arm, at about the same distance from the centromere.',
 Y:'Small, without satellites. The lower part of the q arm is one solid grey block.'};
-const DIS={5:'Loss of the end of 5p: cri du chat syndrome',9:'t(9;22): chronic myeloid leukaemia',13:'Trisomy 13: Patau syndrome',14:'Robertsonian translocation with 21',18:'Trisomy 18: Edwards syndrome',21:'Trisomy 21: Down syndrome',22:'Philadelphia chromosome, from t(9;22)',X:'One X only: Turner syndrome; XXY: Klinefelter syndrome',Y:'Carries SRY, the gene that starts male development'};
+const DIS={5:'A missing piece of the p arm: case 10',9:'Exchanges a piece with 22 in a blood cancer: case 11',13:'An extra copy: case 5',14:'Can join with 21: cases 12 and 13',18:'An extra copy: case 4',21:'An extra copy: case 3, Down syndrome',22:'Exchanges a piece with 9 in a blood cancer: case 11',X:'One missing: case 6. One extra: cases 7 and 9',Y:'Carries SRY, the gene that starts male development. One extra: case 8'};
 
 /* ---------- Cases ---------- */
 const K=(who,k,n,sx,o,f)=>({who,k,n,sx,o,...f});
 const CASES=[
-K('Healthy woman, routine teaching sample','46,XX',46,'XX',['46,XX','46,XY','47,XXX','45,X'],{t:'Normal female',see:'Two of every autosome and two X chromosomes. No pieces are missing or moved.',c:'This is the usual female karyotype. In each cell, one of the two X chromosomes is mostly switched off.'}),
-K('Healthy man, routine teaching sample','46,XY',46,'XY',['46,XY','46,XX','47,XXY','47,XYY'],{t:'Normal male',see:'Two of every autosome, one X and one Y.',c:'This is the usual male karyotype. The Y is much smaller than the X and carries few genes, including SRY.'}),
-K('Newborn boy: low muscle tone, single palm crease, heart murmur','47,XY,+21',47,'XY',['47,XY,+21','47,XY,+18','47,XY,+13','47,XXY'],{add:['21'],key:['21','22'],t:'Trisomy 21 (Down syndrome)',see:'Three copies of chromosome 21.',c:'Most cases come from nondisjunction in the mother’s meiosis, and the chance rises with her age. Features include learning disability and, in many children, heart defects.'}),
-K('Newborn girl: very small, clenched hands, heart defect','47,XX,+18',47,'XX',['47,XX,+18','47,XX,+13','47,XX,+21','47,XXX'],{add:['18'],key:['18','17'],t:'Trisomy 18 (Edwards syndrome)',see:'Three copies of chromosome 18.',c:'A severe condition. Many affected pregnancies are lost, and most babies do not survive beyond the first year.'}),
-K('Newborn boy: cleft lip, extra fingers, small eyes','47,XY,+13',47,'XY',['47,XY,+13','47,XY,+18','47,XY,+21','47,XYY'],{add:['13'],key:['13','14'],t:'Trisomy 13 (Patau syndrome)',see:'Three copies of chromosome 13.',c:'A severe condition that affects the brain, face and heart. Most babies live for only a short time.'}),
-K('Girl aged 15: short, periods have not started','45,X',45,'X',['45,X','46,XX','47,XXX','46,XY'],{del:['X'],key:['X','7'],t:'Turner syndrome',see:'Only one X, and no second sex chromosome.',c:'The only whole-chromosome loss commonly seen in living people. Features include short height and ovaries that do not work normally. Intelligence is usually normal.'}),
-K('Man aged 30: tall, small testes, no sperm found','47,XXY',47,'XXY',['47,XXY','47,XYY','46,XY','47,XXX'],{add:['X'],key:['X','Y'],t:'Klinefelter syndrome',see:'Two X chromosomes and one Y.',c:'A common genetic cause of male infertility. The Y makes the person male; the extra X affects the testes. Many are diagnosed only as adults.'}),
-K('Tall boy aged 10, tested for another reason','47,XYY',47,'XYY',['47,XYY','47,XXY','46,XY','47,XY,+21'],{add:['Y'],key:['Y','X'],t:'XYY',see:'One X and two Y chromosomes.',c:'Comes from nondisjunction in the father’s meiosis II. Most are healthy and fertile, and many are never diagnosed. Old claims that link XYY to crime are not supported.'}),
-K('Woman aged 28, found by chance during a test','47,XXX',47,'XXX',['47,XXX','46,XX','47,XXY','45,X'],{add:['X'],key:['X','8'],t:'Triple X',see:'Three X chromosomes.',c:'Often mild or not noticed, because the extra X chromosomes are mostly switched off. Some have learning difficulties.'}),
-K('Baby girl: cry sounds like a cat, small head','46,XX,del(5)(p14)',46,'XX',['46,XX,del(5)(p14)','46,XX','47,XX,+18','46,XX,t(5;9)(p14;q34)'],{sw:[['5','del5']],key:['5','4'],t:'Cri du chat syndrome',see:'One chromosome 5 has a shorter p arm than its partner. The count is still 46.',c:'The end of the short arm of chromosome 5 is lost. This shows why counting is not enough: always compare the two members of each pair.'}),
-K('Man aged 50: tired, large spleen, very high white cell count (bone marrow)','46,XY,t(9;22)(q34;q11.2)',46,'XY',['46,XY,t(9;22)(q34;q11.2)','46,XY,del(22)(q11.2)','46,XY','46,XY,t(14;21)(q10;q10)'],{sw:[['9','der9'],['22','ph']],key:['9','22'],t:'Chronic myeloid leukaemia: Philadelphia chromosome',see:'One 22 is shorter than its partner, and one 9 is longer. They have exchanged pieces.',c:'The exchange joins BCR (on 22) to ABL1 (on 9). The fusion protein is an always-active tyrosine kinase. Imatinib blocks it. The change is acquired, so it is found in the leukaemia cells and is not inherited.'}),
-K('Healthy woman who has had two miscarriages','45,XX,der(14;21)(q10;q10)',45,'XX',['45,XX,der(14;21)(q10;q10)','45,X','45,XX,−21','46,XX'],{del:['21'],sw:[['14','rob']],key:['14','21'],t:'Robertsonian translocation carrier',see:'Only 45 chromosomes. One 14 and one 21 are separate; the other 14 and 21 are joined at their centromeres.',c:'She is healthy, because all the important genes are present. The lost short arms carry rRNA genes that also exist on other chromosomes. Her eggs can carry an extra or a missing 21, so she has a higher chance of miscarriage or of a child with Down syndrome.'}),
-K('Newborn girl with features of Down syndrome; mother carries a translocation','46,XX,der(14;21)(q10;q10),+21',46,'XX',['46,XX,der(14;21)(q10;q10),+21','47,XX,+21','46,XX','45,XX,der(14;21)(q10;q10)'],{sw:[['14','rob']],key:['14','21'],t:'Translocation Down syndrome',see:'The count is 46, but there are two separate 21s and a third 21q joined to chromosome 14.',c:'Only about 3–4% of people with Down syndrome have this type. Parents should be tested, because the translocation can be inherited and the chance in the next pregnancy may be higher.'})];
+K('Healthy woman','46,XX',46,'XX',['46,XX','46,XY','47,XXX','45,X'],{t:'Normal female',see:'Two of every chromosome from 1 to 22, and two X chromosomes.',c:'This is the usual set for a female: 23 pairs, 46 chromosomes in total.',ch:'Nothing'}),
+K('Healthy man','46,XY',46,'XY',['46,XY','46,XX','47,XXY','47,XYY'],{t:'Normal male',see:'Two of every chromosome from 1 to 22, one X and one Y.',c:'This is the usual set for a male. The Y is much smaller than the X, and it carries the gene that starts male development.',ch:'Nothing'}),
+K('Baby boy with a suspected extra chromosome','47,XY,+21',47,'XY',['47,XY,+21','47,XY,+18','47,XY,+13','47,XXY'],{add:['21'],key:['21','22'],t:'Down syndrome',see:'Three copies of chromosome 21 instead of two.',c:'The extra copy usually comes from an egg or sperm in which chromosome 21 did not separate. People with Down syndrome have learning difficulties, and some have heart problems. It is the most common of the three trisomies here.',ch:'One extra 21'}),
+K('Baby girl who is very small at birth','47,XX,+18',47,'XX',['47,XX,+18','47,XX,+13','47,XX,+21','47,XXX'],{add:['18'],key:['18','17'],t:'Edwards syndrome',see:'Three copies of chromosome 18 instead of two.',c:'Chromosome 18 carries more genes than 21, so an extra copy is more harmful. Most babies live for only a short time.',ch:'One extra 18'}),
+K('Baby boy with several problems at birth','47,XY,+13',47,'XY',['47,XY,+13','47,XY,+18','47,XY,+21','47,XYY'],{add:['13'],key:['13','14'],t:'Patau syndrome',see:'Three copies of chromosome 13 instead of two.',c:'This affects many organs, and most babies live for only a short time. An extra copy of most other chromosomes is so harmful that the baby is not born alive.',ch:'One extra 13'}),
+K('Teenage girl who is shorter than expected','45,X',45,'X',['45,X','46,XX','47,XXX','46,XY'],{del:['X'],key:['X','7'],t:'Turner syndrome',see:'Only one X, and no second sex chromosome.',c:'One X is enough to live, but not for all normal development. Girls with Turner syndrome are usually short, and most cannot have children without medical help.',ch:'One X missing'}),
+K('Man who has not been able to have children','47,XXY',47,'XXY',['47,XXY','47,XYY','46,XY','47,XXX'],{add:['X'],key:['X','Y'],t:'Klinefelter syndrome',see:'Two X chromosomes and one Y.',c:'The Y makes the person male. The extra X lowers sperm production, so most cannot have children without medical help. Many find out only as adults.',ch:'One extra X in a male'}),
+K('Tall, healthy boy','47,XYY',47,'XYY',['47,XYY','47,XXY','46,XY','47,XY,+21'],{add:['Y'],key:['Y','X'],t:'XYY',see:'One X and two Y chromosomes.',c:'Most boys and men with an extra Y are healthy, and many never find out. The Y carries few genes, so an extra copy has little effect.',ch:'One extra Y in a male'}),
+K('Healthy woman, found by chance','47,XXX',47,'XXX',['47,XXX','46,XX','47,XXY','45,X'],{add:['X'],key:['X','8'],t:'Triple X',see:'Three X chromosomes.',c:'The effects are usually mild, because cells switch off most of the genes on the extra X chromosomes.',ch:'One extra X in a female'}),
+K('Baby girl whose cry sounds like a cat','46,XX,del(5)(p14)',46,'XX',['46,XX,del(5)(p14)','46,XX','47,XX,+18','46,XX,t(5;9)(p14;q34)'],{sw:[['5','del5']],key:['5','4'],t:'Cri du chat (“cat cry”) syndrome',see:'One chromosome 5 has a shorter p arm than its partner. The count is still 46.',c:'A piece of chromosome 5 is lost, and the genes on it are lost too. This shows why counting is not enough: always compare the two members of each pair.',ch:'A piece of 5 is missing (deletion)'}),
+K('Man with a blood cancer; the cell is from bone marrow','46,XY,t(9;22)(q34;q11.2)',46,'XY',['46,XY,t(9;22)(q34;q11.2)','46,XY,del(22)(q11.2)','46,XY','46,XY,t(14;21)(q10;q10)'],{sw:[['9','der9'],['22','ph']],key:['9','22'],t:'A blood cancer (chronic myeloid leukaemia)',see:'One 22 is shorter than its partner, and one 9 is longer. They have exchanged pieces.',c:'The exchange joins two genes, and the new joined gene tells the cell to keep dividing. It happens during life in one bone marrow cell, so it is not passed on to children. The short 22 is called the Philadelphia chromosome.',ch:'9 and 22 have exchanged pieces (translocation)'}),
+K('Healthy woman who has lost two pregnancies','45,XX,der(14;21)(q10;q10)',45,'XX',['45,XX,der(14;21)(q10;q10)','45,X','45,XX,−21','46,XX'],{del:['21'],sw:[['14','rob']],key:['14','21'],t:'Healthy carrier of a joined chromosome',see:'Only 45 chromosomes. One 14 and one 21 are joined together.',c:'She is healthy because no important genes are lost: they are only joined in a different way. But some of her eggs may carry too much or too little of chromosome 21.',ch:'14 and 21 are joined; no important genes are lost'}),
+K('Baby girl; her mother is like the woman in case 12','46,XX,der(14;21)(q10;q10),+21',46,'XX',['46,XX,der(14;21)(q10;q10),+21','47,XX,+21','46,XX','45,XX,der(14;21)(q10;q10)'],{sw:[['14','rob']],key:['14','21'],t:'Down syndrome from a joined chromosome',see:'The count is 46, but there are two separate 21s and a third one joined to 14.',c:'There are three copies of the important part of chromosome 21, so the result is Down syndrome, even though the count is 46.',ch:'14 and 21 are joined, and there is an extra 21'})];
+
+/* Plain words for each karyotype */
+const WORDS={"46,XX": "normal female", "46,XY": "normal male", "47,XXX": "female, one extra X", "45,X": "female, one X missing", "47,XXY": "male, one extra X", "47,XYY": "male, one extra Y", "46,XX,del(5)(p14)": "female, a piece of 5 missing", "46,XX,t(5;9)(p14;q34)": "female, 5 and 9 have exchanged pieces", "46,XY,t(9;22)(q34;q11.2)": "male, 9 and 22 have exchanged pieces", "46,XY,del(22)(q11.2)": "male, a piece of 22 missing", "46,XY,t(14;21)(q10;q10)": "male, 14 and 21 have exchanged pieces", "45,XX,der(14;21)(q10;q10)": "female, 14 and 21 joined", "45,XX,−21": "female, one 21 missing", "46,XX,der(14;21)(q10;q10),+21": "female, 14 and 21 joined, plus an extra 21", "47,XX,+13": "female, one extra 13", "47,XY,+13": "male, one extra 13", "47,XX,+18": "female, one extra 18", "47,XY,+18": "male, one extra 18", "47,XX,+21": "female, one extra 21", "47,XY,+21": "male, one extra 21"};
+const BASIC=7;
+$('keyb').innerHTML=CASES.map((c,i)=>(i==0?'<tr><th colspan="4">Basic cases</th></tr>':i==BASIC?'<tr><th colspan="4">Extra cases (optional)</th></tr>':'')+`<tr><td data-l="Case">${i+1}</td><td><b>${c.t}</b></td><td data-l="What changed">${c.ch}</td><td data-l="Karyotype" style="overflow-wrap:anywhere">${c.k}</td></tr>`).join('');
 
 /* ---------- Drawing one chromosome ---------- */
 const noise=(x,y)=>{const v=Math.sin(x*12.99+y*78.23)*43758.5;return v-Math.floor(v)-.5};
@@ -331,20 +356,20 @@ function place(o,c){if(!o||o.ok)return;S.tries++;if(o.c!=c){o.miss=1;$('msg').te
 function explain(c){$('msg').innerHTML=`<b>Chromosome ${c}:</b> ${LM[c]}`}
 function finish(){S.done=true;ALL.forEach(fill);select(null);$('auto').disabled=true;$('dxwait').hidden=true;const C=S.C,q=$('dxq');q.hidden=false;S.ans={};
  const Q=[['n','How many chromosomes are there?',['45','46','47'],String(C.n)],['sx','Which sex chromosomes are present?',['XX','XY','X','XXY','XYY','XXX'],C.sx],['k','Which karyotype is it?',C.sh||(C.sh=shuffle(C.o.slice())),C.k]];
- q.innerHTML=Q.map(([id,t,o])=>`<div class="q"><p>${t}</p><div class="row">${o.map(v=>`<button data-q="${id}" data-v="${v}">${v=='X'?'X only':v}</button>`).join('')}</div></div>`).join('');
+ q.innerHTML=Q.map(([id,t,o])=>`<div class="q"><p>${t}</p><div class="row">${o.map(v=>`<button data-q="${id}" data-v="${v}">${v=='X'?'X only':v}${id=='k'?`<br><small>${WORDS[v]}</small>`:''}</button>`).join('')}</div></div>`).join('');
  q.onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=Q.find(x=>x[0]==b.dataset.q),ok=b.dataset.v==it[3];if(S.ans[it[0]]===undefined)S.ans[it[0]]=ok;for(const x of b.parentNode.children)x.classList.remove('wrong');if(ok)for(const x of b.parentNode.children)x.disabled=true;b.classList.add(ok?'right':'wrong');b.style.opacity=1;S.got={...S.got,[it[0]]:ok||S.got?.[it[0]]};
   if(it[0]=='k'&&!ok)$('dxr').innerHTML='<p class="msg">Not this one. Look again for a third copy, a missing chromosome, or a pair whose members do not match.</p>';
   if(S.got.n&&S.got.sx&&S.got.k)reveal()}}
-function reveal(){const C=S.C,n=Object.values(S.ans).filter(Boolean).length,ab=new Set([...(C.add||[]),...(C.del||[]),...(C.sw||[]).map(x=>x[0])]);if(C.t.startsWith('Translocation'))ab.add('21');document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('ab',ab.has(s.dataset.c)));
- $('dxr').innerHTML=`<div class="msg"><h3 style="margin-top:0">${C.k}: ${C.t}</h3><p><b>What to see:</b> ${C.see}${ab.size?' It is highlighted in the karyotype above.':''}</p><p style="margin-top:6px"><b>What it means:</b> ${C.c}</p><p style="margin-top:6px">You got ${n} of 3 answers right on the first try.${S.first?` You placed ${S.first} chromosome${S.first>1?'s':''} correctly on the first try.`:''}</p></div><div class="row"><button id="nx" class="go">Next case</button></div>`;
+function reveal(){const C=S.C,n=Object.values(S.ans).filter(Boolean).length,ab=new Set([...(C.add||[]),...(C.del||[]),...(C.sw||[]).map(x=>x[0])]);if(S.ci==12)ab.add('21');document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('ab',ab.has(s.dataset.c)));
+ $('dxr').innerHTML=`<div class="msg"><h3 style="margin-top:0">${C.k}: ${C.t}</h3><p><b>In plain words:</b> ${WORDS[C.k]}.</p><p><b>What to see:</b> ${C.see}${ab.size?' It is highlighted in the karyotype above.':''}</p><p style="margin-top:6px"><b>What it means:</b> ${C.c}</p><p style="margin-top:6px">You got ${n} of 3 answers right on the first try.${S.first?` You placed ${S.first} chromosome${S.first>1?'s':''} correctly on the first try.`:''}</p></div><div class="row"><button id="nx" class="go">Next case</button></div>`;
  $('nx').onclick=()=>{setup((S.ci+1)%CASES.length);scrollTo({top:0,behavior:'smooth'})}}
 $('hint').onclick=()=>{const o=S.sel;if(!o)return;const g=group(o.c);S.hl++;S.hints++;
  $('msg').innerHTML=o.d&&S.hl==1?'<b>Hint 1:</b> This chromosome is unusual. Its partner may look different, so find the number that matches most of its bands.':S.hl==1?`<b>Hint 1:</b> It is ${SIZE[g]} and ${shape(o.c)}. Look in group ${g}${o.c=='X'||o.c=='Y'?' or at the sex chromosomes':''}.`:S.hl==2?`<b>Hint 2:</b> ${LM[o.c]}`:`<b>Hint 3:</b> It is chromosome ${o.c}. Place it and compare it with its partner.`};
 const pickNext=()=>{const l=S.list.filter(o=>!o.ok&&o!=S.sel);if(l.length){const o=l[Math.random()*l.length|0];select(o);$('msg').textContent='Look at its size, its centromere and its bands. Then choose a number.'}};
 $('nextc').onclick=pickNext;
 $('auto').onclick=()=>{for(const o of S.list)if(!o.ok){o.ok=1;o.el.classList.add('done');o.el.tabIndex=-1}select(null);ALL.forEach(fill);$('msg').textContent='The rest are sorted for you. Now compare each pair and answer part 3.';progress()};
-$('again').onclick=()=>setup(S.ci);$('rand').onclick=()=>{let i;do i=Math.random()*CASES.length|0;while(i==S.ci);setup(i)};
-$('case').innerHTML=CASES.map((c,i)=>`<option value="${i}">${i+1}. ${c.who}</option>`).join('');$('case').onchange=e=>setup(+e.target.value);
+$('again').onclick=()=>setup(S.ci);$('rand').onclick=()=>{let i;do i=Math.random()*BASIC|0;while(i==S.ci);setup(i)};
+{const op=(a,b)=>CASES.slice(a,b).map((c,i)=>`<option value="${a+i}">${a+i+1}. ${c.who}</option>`).join('');$('case').innerHTML=`<optgroup label="Basic cases">${op(0,BASIC)}</optgroup><optgroup label="Extra cases (optional, harder)">${op(BASIC)}</optgroup>`};$('case').onchange=e=>setup(+e.target.value);
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x==b));setup(S.ci)});
 $('guide').onclick=()=>{guide=!guide;$('guide').setAttribute('aria-pressed',guide);ALL.forEach(fill)};
 $('pad').innerHTML=ALL.map(c=>`<button data-c="${c}">${c}</button>`).join('');$('pad').onclick=e=>{const c=e.target.dataset.c;if(c)place(S.sel,c)};

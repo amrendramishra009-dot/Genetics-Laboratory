@@ -9,7 +9,10 @@ Free, simple web pages for undergraduate genetics practicals. Each experiment ha
 **`karyotyping.html` – Human Karyotyping**
 - Sort 12 chromosomes (Starter) or the whole cell (Full), by clicking or dragging
 - Get feedback on size, centromere position and bands after a wrong choice, and up to three hints
-- Work through 13 cases: normal female and male; trisomy 21, 18 and 13; 45,X; XXY; XYY; XXX; cri du chat; Philadelphia chromosome; Robertsonian carrier; translocation Down syndrome
+- Start with seven basic cases: normal female and male, an extra 21, 18 or 13, one X missing, and one extra X in a male
+- Try six optional, harder cases: an extra Y, an extra X in a female, a missing piece, exchanged pieces and joined chromosomes
+- Every karyotype is also given in plain words, so no medical background is needed
+- Six words to know, and a simple key to all cases (closed until opened, because it contains the answers)
 - Chromosome explorer, tables on how a karyotype is made and written, and a six-question quiz
 
 **`chromosome_guide.html` – How to Recognise Each Chromosome**
