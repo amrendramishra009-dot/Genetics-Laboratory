@@ -8,7 +8,7 @@
 :root{--bg:#f3f6fa;--panel:#fff;--elev:#e9eff6;--line:#c2cddb;--text:#14213a;--muted:#46556b;--teal:#0f766e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
-main,header,footer{max-width:1080px;margin:0 auto}
+main,header,footer{max-width:1800px;margin:0 auto}
 h1{font-size:1.5rem}h2{font-size:1.15rem;margin-bottom:6px}h3{font-size:.95rem;margin:12px 0 4px;color:var(--teal)}
 p,li{color:var(--muted)}ul{padding-left:20px}li{margin:3px 0}b{color:var(--text)}
 button,.btn{font:inherit;color:var(--text);background:var(--elev);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block}
@@ -29,6 +29,11 @@ figure b{display:block;margin-bottom:4px}figcaption{min-height:3em;margin-top:6p
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}td{color:var(--muted)}td:first-child{color:var(--text)}
 footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:.9rem;color:var(--muted)}
 @media(max-width:680px){body{padding:12px}.panel{padding:12px}.two,.info{grid-template-columns:minmax(0,1fr);gap:12px}figcaption{min-height:0}}
+@media(min-width:1000px){body{padding:12px 20px}h1{font-size:1.35rem;line-height:1.25}#nav{margin:8px 0}#nav button{padding:4px 11px}
+#main{padding:10px 14px}#main h2{margin-bottom:4px}.cols{--x:max(250px,calc(100vh - 326px));display:grid;grid-template-columns:minmax(0,calc(var(--x)*2 + 14px)) minmax(310px,1fr);gap:20px}
+.two{gap:14px}figure b{font-size:.92rem;margin-bottom:2px;line-height:1.3}figcaption{font-size:.88rem;line-height:1.35;min-height:4.05em;margin-top:4px}#main .prog{margin-top:2px}#main .cols>div>.row{margin:8px 0 0}
+.side{border-left:1px solid var(--line);padding-left:20px}.side .info{grid-template-columns:1fr;gap:4px}.side h3{margin-top:6px}.side .msg{margin-top:8px}.side p,.side li{line-height:1.42}.side #choice .row{margin-bottom:4px!important}}
+@media(min-width:1200px){.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -39,17 +44,20 @@ footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-
   <nav class="row" id="nav" aria-label="Steps"></nav>
 </header>
 <main>
-  <div class="panel">
+  <div class="panel" id="main">
     <h2 id="title"></h2>
+    <div class="cols"><div>
     <div class="two">
       <figure><b>On the bench</b><canvas id="lab" width="680" height="680" role="img" aria-label="Animation of the bench work"></canvas><figcaption id="c1"></figcaption></figure>
       <figure><b>Inside the sample</b><canvas id="cell" width="680" height="680" role="img" aria-label="Animation of the cells"></canvas><figcaption id="c2"></figcaption></figure>
     </div>
     <div class="prog"><i id="bar"></i></div>
     <div class="row"><button id="play" class="go"></button><button id="back">Back</button><button id="next">Next step</button><button id="all">Play all</button></div>
+    </div><div class="side">
     <div id="choice"></div>
     <div class="info"><div><h3>What you do</h3><ul id="act"></ul></div><div><h3>Why it works</h3><p id="why"></p></div></div>
     <div id="res" aria-live="polite"></div>
+    </div></div>
   </div>
 
   <div class="panel tw">
@@ -59,16 +67,18 @@ footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-
       <tr><td>1. Collect</td><td>Sodium heparin</td><td>Stops clotting and keeps cells alive</td><td>Minutes</td></tr>
       <tr><td>2. Start culture</td><td>RPMI 1640 medium, serum, antibiotics, PHA</td><td>Food for the cells; PHA makes T lymphocytes divide</td><td>Minutes</td></tr>
       <tr><td>3. Grow</td><td>37 °C, 5% CO₂</td><td>Body-like conditions for division</td><td>About 72 h</td></tr>
-      <tr><td>4. Arrest</td><td>Colcemid or colchicine</td><td>Blocks the spindle, so cells stop in metaphase</td><td>30–60 min</td></tr>
-      <tr><td>5. Swell</td><td>Hypotonic KCl, 0.075 M</td><td>Water enters, so chromosomes move apart</td><td>15–20 min at 37 °C</td></tr>
-      <tr><td>6. Fix</td><td>Methanol and acetic acid, 3:1, freshly mixed and cold</td><td>Preserves the chromosomes and cleans the sample</td><td>3 changes</td></tr>
+      <tr><td>4. Arrest</td><td>Colcemid or colchicine</td><td>Blocks the spindle, so cells stop in metaphase</td><td>15–60 min</td></tr>
+      <tr><td>5. Swell</td><td>Hypotonic KCl, 0.075 M</td><td>Water enters, so chromosomes move apart</td><td>10–20 min at 37 °C</td></tr>
+      <tr><td>6. Fix</td><td>Methanol and acetic acid, 3:1, freshly mixed and cold</td><td>Preserves the chromosomes and cleans the sample</td><td>2–3 changes</td></tr>
       <tr><td>7. Drop</td><td>Clean, cold, wet slide</td><td>Bursts and flattens the cell</td><td>Seconds</td></tr>
-      <tr><td>8. Band</td><td>Trypsin, then Giemsa</td><td>Gives dark and light G-bands</td><td>Trypsin: seconds. Giemsa: 5–10 min</td></tr>
+      <tr><td>8. Band</td><td>Trypsin, then Giemsa</td><td>Gives dark and light G-bands</td><td>Trypsin: 10 s to 2 min. Giemsa: about 5–10 min</td></tr>
       <tr><td>9. View</td><td>100× oil objective</td><td>Count, photograph and sort</td><td>About 20 cells</td></tr>
     </table>
     <p style="margin-top:8px">Times and amounts differ between laboratories. Always follow your own laboratory’s protocol.</p>
+    <p style="margin-top:4px;font-size:.88rem">Compared with: Thermo Fisher Scientific, <a href="https://www.thermofisher.com/us/en/home/references/protocols/immunology/immunology-protocols/preparation-of-peripheral-blood-cells-for-chromosome-analysis.html" rel="noopener">Preparation of Peripheral Blood Cells for Chromosome Analysis</a>.</p>
   </div>
 
+  <div class="pair">
   <div class="panel"><h2>Common questions</h2>
     <h3>Why use white blood cells and not red blood cells?</h3><p>Mature human red blood cells have no nucleus, so they have no chromosomes.</p>
     <h3>Why must the cells be alive?</h3><p>Chromosomes are clearly visible only when a cell divides, and only living cells divide.</p>
@@ -77,6 +87,7 @@ footer{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-
   </div>
 
   <div class="panel"><h2>Safety</h2><ul><li>Treat all blood as infectious: wear gloves and a lab coat, and use a biosafety cabinet.</li><li>Colcemid and colchicine are toxic. Do not touch or breathe them in.</li><li>Methanol is toxic and catches fire easily; acetic acid burns. Use a fume hood.</li><li>Blood should be collected only by a trained person, with the donor’s consent.</li></ul></div>
+  </div>
 
   <div class="panel"><h2>Test yourself</h2><div id="quiz"></div><p id="score" class="msg" aria-live="polite">Answer all six questions.</p></div>
   <div class="panel"><h2>Next</h2><p>Your slide is ready. Now sort the chromosomes.</p><div class="row" style="margin-bottom:0"><a class="btn go" href="karyotyping.html">Go to the karyotyping lab</a></div></div>
@@ -138,13 +149,13 @@ function sprite(ch,k,w,bend=0){
 const C={pha:'yes',col:'ok',kcl:'ok',try:'ok'};
 const STEPS=[
 {n:'Collect',t:'Collect the blood',d:'Day 1',act:['Collect 2–5 mL of blood from a vein','Use a green-top tube with <b>sodium heparin</b>','Mix gently by turning the tube; do not freeze it'],why:'Heparin stops the blood from clotting and keeps the white cells alive. EDTA is not preferred, because it can harm cell growth.'},
-{n:'Culture',t:'Start the culture and add PHA',d:'Day 1',act:['Add about 0.5 mL blood to 5 mL culture medium with serum and antibiotics','Add <b>PHA</b> (phytohaemagglutinin)','Work with sterile technique'],why:'Lymphocytes in blood are resting and do not divide. PHA, a protein from beans, binds to T lymphocytes and switches them on. This is called induction of proliferation.',ch:['pha','PHA',{yes:'Add PHA',no:'Forget PHA'}]},
+{n:'Culture',t:'Start the culture and add PHA',d:'Day 1',act:['Add about 0.5 mL blood to 5–10 mL culture medium with serum and antibiotics','Add <b>PHA</b> (phytohaemagglutinin)','Work with sterile technique'],why:'Lymphocytes in blood are resting and do not divide. PHA, a protein from beans, binds to T lymphocytes and switches them on. This is called induction of proliferation.',ch:['pha','PHA',{yes:'Add PHA',no:'Forget PHA'}]},
 {n:'Grow',t:'Let the cells divide',d:'Days 1–4',act:['Keep the culture at 37 °C with 5% CO₂ for about 72 h','Mix gently once or twice a day'],why:'The activated T lymphocytes grow, copy their DNA and divide. After about three days, many cells are dividing at the same time.'},
-{n:'Colcemid',t:'Stop the cells in metaphase',d:'Day 4',act:['Add <b>colcemid</b> (or colchicine)','Keep at 37 °C for 30–60 min'],why:'Colcemid binds to tubulin, so the spindle cannot form. Without a spindle, chromosomes cannot be pulled apart, and the cell stops in metaphase. This is when chromosomes are short, thick and easy to see.',ch:['col','Colcemid',{ok:'Right time',none:'Forget it',long:'Too long'}]},
-{n:'Hypotonic',t:'Swell the cells with hypotonic solution',d:'Day 4',act:['Spin gently (about 200 × g, 10 min) and remove the liquid','Add warm <b>0.075 M KCl</b> slowly','Keep at 37 °C for 15–20 min'],why:'KCl solution is more dilute than the inside of the cell, so water enters by osmosis. The cell swells and the chromosomes move apart. Most red blood cells burst.',ch:['kcl','KCl treatment',{ok:'Right time',none:'Skip it',long:'Too long'}]},
-{n:'Fix',t:'Fix the cells',d:'Day 4',act:['Spin gently and remove the liquid','Add cold <b>methanol and acetic acid (3:1)</b> drop by drop, mixing gently','Spin and repeat until the pellet is white, usually 3 times'],why:'The fixative kills the cells quickly and preserves the chromosomes. It also removes water and washes away broken red cells and some protein, so the background is clean.'},
+{n:'Colcemid',t:'Stop the cells in metaphase',d:'Day 4',act:['Add <b>colcemid</b> (or colchicine)','Keep at 37 °C for 15–60 min, depending on the concentration'],why:'Colcemid binds to tubulin, so the spindle cannot form. Without a spindle, chromosomes cannot be pulled apart, and the cell stops in metaphase. This is when chromosomes are short, thick and easy to see.',ch:['col','Colcemid',{ok:'Right time',none:'Forget it',long:'Too long'}]},
+{n:'Hypotonic',t:'Swell the cells with hypotonic solution',d:'Day 4',act:['Spin gently (200–500 × g, 5–10 min) and remove the liquid','Add warm <b>0.075 M KCl</b> slowly','Keep at 37 °C for 10–20 min'],why:'KCl solution is more dilute than the inside of the cell, so water enters by osmosis. The cell swells and the chromosomes move apart. Most red blood cells burst.',ch:['kcl','KCl treatment',{ok:'Right time',none:'Skip it',long:'Too long'}]},
+{n:'Fix',t:'Fix the cells',d:'Day 4',act:['Spin gently and remove the liquid','Add cold <b>methanol and acetic acid (3:1)</b> drop by drop, mixing gently','Spin and repeat until the pellet is white, usually 2–3 times'],why:'The fixative kills the cells quickly and preserves the chromosomes. It also removes water and washes away broken red cells and some protein, so the background is clean.'},
 {n:'Drop',t:'Drop the cells on a slide',d:'Day 4',act:['Take a clean, cold, wet slide and hold it at an angle','Let 1–3 drops fall on it from a height','Let it dry in air'],why:'When the drop lands and dries, the swollen cell flattens and its membrane breaks. The chromosomes spread out in one layer. One group from one cell is called a <b>metaphase spread</b>.'},
-{n:'Band',t:'Make the bands: trypsin and Giemsa',d:'Day 5',act:['Age the slide, for example overnight at about 60 °C','Dip in <b>trypsin</b> for a few seconds, then rinse','Stain with <b>Giemsa</b> for 5–10 min, rinse and dry'],why:'Trypsin gently digests some chromosome proteins. Giemsa then stains AT-rich areas dark and GC-rich areas light. These G-bands help us to tell the chromosomes apart.',ch:['try','Trypsin',{ok:'Right time',none:'Too short',long:'Too long'}]},
+{n:'Band',t:'Make the bands: trypsin and Giemsa',d:'Day 5',act:['Age the slide, for example overnight at about 60 °C','Dip in <b>trypsin</b> for about 10 seconds to 2 minutes, then rinse; test the time first','Stain with <b>Giemsa</b> for 5–10 min, rinse and dry'],why:'Trypsin gently digests some chromosome proteins. Giemsa then stains AT-rich areas dark and GC-rich areas light. These G-bands help us to tell the chromosomes apart.',ch:['try','Trypsin',{ok:'Right time',none:'Too short',long:'Too long'}]},
 {n:'View',t:'Look under the microscope',d:'Day 5',act:['Find a good spread with the 10× objective','Move to the 100× oil objective','Count the chromosomes, take a photograph and sort them'],why:'A good spread has all the chromosomes from one cell, with few overlaps and clear bands. About 20 cells are checked, because one cell can mislead.'}];
 const LAST=STEPS.length-1;
 /* ---------- Helpers ---------- */
@@ -171,12 +182,12 @@ const LAB=[
 (g,p)=>{const f=seg(p,.12,.75),x=170,y=110;g.strokeStyle='#8795aa';g.lineWidth=3;g.beginPath();g.moveTo(x,20);g.lineTo(x,y-14);g.stroke();if(p>.1&&p<.78){g.strokeStyle=BLOOD;g.lineWidth=1.6;g.beginPath();g.moveTo(x,20);g.lineTo(x,y+175-150*f);g.stroke()}txt(g,'From a vein',x+12,36,14,'#46556b','left',400);box(g,x-24,y,48,178,18,'#fff',GL,2.5);g.save();g.beginPath();g.roundRect(x-22,y+2,44,174,16);g.clip();g.fillStyle=BLOOD;g.fillRect(x-24,y+178-150*f,48,150*f);g.restore();box(g,x-28,y-16,56,28,6,'#2e9e5b');box(g,x-16,y+70,32,52,3,'#fff','#c2cddb',1);txt(g,'Sodium heparin',x+38,y+6,14,'#1f7a45','left');txt(g,'(green top)',x+38,y+24,13,'#46556b','left',400)},
 (g,p)=>{const b=seg(p,.1,.42),y=C.pha=='yes';flask(g,170,170,b>0?mix(MED,'#d9727a',b):MED,78);txt(g,'Culture medium',170,315,14,'#46556b','center',400);pip(g,170,118,BLOOD,'Blood',cl((p-.05)/.4),225);if(y)pip(g,170,118,'#2e9e5b','PHA',cl((p-.52)/.4),225);else if(p>.55)txt(g,'No PHA added',170,70,16,'#b4233c')},
 (g,p)=>{box(g,40,50,260,265,14,'#eef3f9',GL,3);box(g,56,66,170,233,8,'#fff8f0','#c2cddb',1.5);flask(g,141,150,'#e08f98',78);for(let i=0;i<3;i++){g.strokeStyle='rgba(224,138,60,.8)';g.lineWidth=2.5;g.beginPath();for(let k=0;k<=20;k++)g.lineTo(110+i*30+Math.sin(k/3+p*25)*4,292-k*.7);g.stroke()}txt(g,'Incubator',170,38,15);clock(g,263,120,(p*3)%1||(p==1?1:0),Math.round(p*72)+' h');txt(g,'37 °C',263,220,16,'#b45309');txt(g,'5% CO₂',263,243,14,'#46556b')},
-(g,p)=>{flask(g,130,170,'#e08f98',78);if(C.col!='none')pip(g,130,118,'#3b82f6','Colcemid',cl((p-.03)/.27),225);else if(p>.1)txt(g,'No colcemid added',130,80,16,'#b4233c');const m=C.col=='long'?300:45;clock(g,270,190,seg(p,.3,1)*.98,C.col=='long'?(seg(p,.3,1)*5).toFixed(1)+' h':Math.round(seg(p,.3,1)*m)+' min');txt(g,'37 °C',270,264,15,'#b45309')},
-(g,p)=>{const no=C.kcl=='none',a=seg(p,.14,.26),k=no?0:seg(p,.3,.45),bu=seg(p,.5,.85),mx=C.kcl=='long'?60:18;let L;if(p<.27)L=[[0,26,BLOOD],[26,lp(130,27,a),'#f7cdd2']];else L=no?[[0,26,BLOOD]]:[[0,lp(26,120,k),mix(BLOOD,'#c65a50',bu*.8)]];tube(g,130,115,L);if(p<.14)txt(g,'After a gentle spin',130,330,14,'#46556b','center',400);if(no){if(p>.35)txt(g,'No KCl added',130,70,16,'#b4233c')}else{pip(g,130,95,'#7cc4e8','KCl, 0.075 M',cl((p-.27)/.2),200);if(p>.45)clock(g,265,170,seg(p,.45,1)*.98,Math.round(seg(p,.45,1)*mx)+' min'),txt(g,'37 °C',265,244,15,'#b45309')}},
+(g,p)=>{flask(g,130,170,'#e08f98',78);if(C.col!='none')pip(g,130,118,'#3b82f6','Colcemid',cl((p-.03)/.27),225);else if(p>.1)txt(g,'No colcemid added',130,80,16,'#b4233c');const m=C.col=='long'?300:30;clock(g,270,190,seg(p,.3,1)*.98,C.col=='long'?(seg(p,.3,1)*5).toFixed(1)+' h':Math.round(seg(p,.3,1)*m)+' min');txt(g,'37 °C',270,264,15,'#b45309')},
+(g,p)=>{const no=C.kcl=='none',a=seg(p,.14,.26),k=no?0:seg(p,.3,.45),bu=seg(p,.5,.85),mx=C.kcl=='long'?60:15;let L;if(p<.27)L=[[0,26,BLOOD],[26,lp(130,27,a),'#f7cdd2']];else L=no?[[0,26,BLOOD]]:[[0,lp(26,120,k),mix(BLOOD,'#c65a50',bu*.8)]];tube(g,130,115,L);if(p<.14)txt(g,'After a gentle spin',130,330,14,'#46556b','center',400);if(no){if(p>.35)txt(g,'No KCl added',130,70,16,'#b4233c')}else{pip(g,130,95,'#7cc4e8','KCl, 0.075 M',cl((p-.27)/.2),200);if(p>.45)clock(g,265,170,seg(p,.45,1)*.98,Math.round(seg(p,.45,1)*mx)+' min'),txt(g,'37 °C',265,244,15,'#b45309')}},
 (g,p)=>{const w=Math.min(2,Math.floor(p*3)),q=p>=1?1:p*3-w,cs=[mix(BLOOD,'#c65a50',.8),'#cf9a90','#ecdccf','#ffffff'];tube(g,130,115,[[0,24,cs[w+1]],[24,lp(26,125,seg(q,.1,.6)*(1-(p<1?seg(q,.85,1):0))),mix('#f0dfb4','#f3e7c9',w/2)]]);pip(g,130,95,'#ead9a5','Methanol + acetic acid',cl((q-.02)/.6),200);txt(g,'Change '+(w+1)+' of 3',255,190,16);txt(g,'keep cold',255,212,14,'#46556b','center',400)},
 (g,p)=>{const im=.42,y=lp(80,232,cl((p-.15)/(im-.15))**2),s=seg(p,im,.6);g.save();g.translate(170,255);g.rotate(-.22);box(g,-125,-7,250,14,2,'#dcebf5',GL,2);box(g,-125,-7,48,14,2,'#fff',GL,1.5);g.fillStyle='rgba(124,196,232,.45)';g.fillRect(-74,-11,196,4);if(s>0){g.beginPath();g.ellipse(8,-10,lp(6,62,s),5*(1-.6*seg(p,.65,1)),0,0,7);g.fillStyle='rgba(200,170,90,.55)';g.fill()}g.restore();const x=175;box(g,x-9,10,18,38,4,'#5b6b82');g.beginPath();g.moveTo(x-7,48);g.lineTo(x+7,48);g.lineTo(x+2,76);g.lineTo(x-2,76);g.closePath();g.fillStyle='#f3e7c9';g.fill();g.strokeStyle=GL;g.stroke();if(p>.1&&p<im)circ(g,x,y,6,'#e3cf95',GL,1);txt(g,'Fixed cells',x+20,35,14,'#14213a','left');txt(g,'Cold, wet slide',170,322,14,'#46556b','center',400)},
 (g,p)=>{const X=[70,170,270],nm=['Trypsin','Rinse','Giemsa'],co=['#d8efe0','#dff0fa','#7f63b8'];let i=p<.34?0:p<.5?1:2,a=[[0,.34],[.34,.5],[.5,.95]][i],u=cl((p-a[0])/(a[1]-a[0])),dy=i==2&&p>=.95?-80:-80*(1-Math.min(1,u*5,(1-u)*5));const stain=seg(p,.55,.85);
- const sl=()=>{g.save();g.translate(X[i],205+dy);box(g,-13,-70,26,130,2,'#eaf4fb',GL,1.8);box(g,-13,-70,26,26,2,'#fff',GL,1.4);circ(g,0,12,9,`rgba(105,75,165,${.12+.7*stain})`);g.restore()};sl();X.forEach((x,k)=>{g.globalAlpha=.72;g.fillStyle=co[k];g.fillRect(x-34,192,68,90);g.globalAlpha=1;g.strokeStyle=GL;g.lineWidth=2.5;g.beginPath();g.moveTo(x-36,172);g.lineTo(x-36,284);g.lineTo(x+36,284);g.lineTo(x+36,172);g.stroke();txt(g,nm[k],x,308,15)});const T={ok:'a few seconds',none:'too short',long:'too long'};txt(g,T[C.try],70,328,13,C.try=='ok'?'#46556b':'#b4233c','center',600)},
+ const sl=()=>{g.save();g.translate(X[i],205+dy);box(g,-13,-70,26,130,2,'#eaf4fb',GL,1.8);box(g,-13,-70,26,26,2,'#fff',GL,1.4);circ(g,0,12,9,`rgba(105,75,165,${.12+.7*stain})`);g.restore()};sl();X.forEach((x,k)=>{g.globalAlpha=.72;g.fillStyle=co[k];g.fillRect(x-34,192,68,90);g.globalAlpha=1;g.strokeStyle=GL;g.lineWidth=2.5;g.beginPath();g.moveTo(x-36,172);g.lineTo(x-36,284);g.lineTo(x+36,284);g.lineTo(x+36,172);g.stroke();txt(g,nm[k],x,308,15)});const T={ok:'10 s to 2 min',none:'too short',long:'too long'};txt(g,T[C.try],70,328,13,C.try=='ok'?'#46556b':'#b4233c','center',600)},
 (g,p)=>{g.fillStyle='#4a5a72';g.beginPath();g.roundRect(70,285,190,22,8);g.fill();g.lineWidth=24;g.strokeStyle='#4a5a72';g.lineCap='round';g.beginPath();g.moveTo(225,285);g.quadraticCurveTo(275,190,205,115);g.stroke();g.lineCap='butt';g.save();g.translate(165,125);g.rotate(-.32);box(g,-17,-70,34,95,6,'#6b7c95');box(g,-12,-94,24,28,4,'#2b3850');g.restore();box(g,150,150,46,16,5,'#2b3850');box(g,164,166,20,36,3,'#93a2b8');box(g,90,222,150,12,3,'#2b3850');box(g,112,214,100,7,1,'#cfe6f5',GL,1);circ(g,174,217,4,'#6b4fa8');g.fillStyle=`rgba(255,214,102,${.35+.25*Math.sin(p*20)})`;g.beginPath();g.moveTo(160,284);g.lineTo(188,284);g.lineTo(179,234);g.lineTo(169,234);g.fill();txt(g,'100× oil objective',30,190,14,'#14213a','left');g.strokeStyle=GL;g.lineWidth=1.2;g.beginPath();g.moveTo(152,186);g.lineTo(162,186);g.stroke()}];
 function mix(a,b,t){const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(lp(v,B[i],t)).toString(16).padStart(2,'0')).join('')}
 /* ---------- Inside the sample ---------- */
