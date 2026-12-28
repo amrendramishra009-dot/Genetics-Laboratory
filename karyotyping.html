@@ -311,7 +311,7 @@ function sprite(ch,k,w,bend=0){
 /* ---------- Game ---------- */
 let S={},mode='s',guide=true;
 const rnd=(a,b)=>a+Math.random()*(b-a),shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const SK=.52,SW=13;
+const SK=.52,SW=13,FAT=SW/SK; /* FAT: same width-to-length proportion in every view */
 function setup(ci){
  const C=CASES[ci],base=C.k.includes('X')&&['XY','XXY','XYY'].includes(C.sx)?['X','Y']:['X','X'];
  let l=[];for(let i=1;i<=22;i++)l.push(String(i),String(i));l=l.concat(base,C.add||[]);
@@ -334,7 +334,7 @@ function stage(){const st=$('stage');st.innerHTML='';S.list.forEach((o,i)=>{cons
   c.onpointerdown=e=>drag(e,o);c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();if(!o.ok)select(o)}};st.append(c)});fit()}
 function fit(){const w=$('spread').clientWidth;$('stage').style.transform=`scale(${w/480})`;$('spread').style.height=450*w/480+'px'}
 const ROWS4=[[['1','2','3'],['4','5']],[['6','7','8','9','10','11','12']],[['13','14','15'],['16','17','18']],[['19','20'],['21','22'],['X','Y']]],GN4=[['A','B'],['C'],['D','E'],['F','G','Sex']],ROWS3=[ROWS4[0],ROWS4[1],[...ROWS4[2],...ROWS4[3]]],GN3=[['A','B'],['C'],['D','E','F','G','Sex']];
-function kary(){const box=$('kary'),wide=innerWidth>=1000,ROWS=wide?ROWS3:ROWS4,GN=wide?GN3:GN4;wide?document.querySelector('.work').after($('picker')):document.querySelector('.pick').append($('picker'));const W=box.clientWidth-12,k=wide?Math.min(.95,Math.max(.4,(innerHeight-256)/615)):W<420?.42:.5,w=wide?Math.min(Math.round(k*28),Math.floor((W-60)/36)-1):W<420?11:13;S.k=k;S.kw=w;box.innerHTML='';
+function kary(){const box=$('kary'),wide=innerWidth>=1000,ROWS=wide?ROWS3:ROWS4,GN=wide?GN3:GN4;wide?document.querySelector('.work').after($('picker')):document.querySelector('.pick').append($('picker'));const W=box.clientWidth-12,k=wide?Math.min(.95,Math.max(.4,(innerHeight-256)/615),((W-70)/12.5-5)/2/FAT):W<420?.42:.5,w=k*FAT;S.k=k;S.kw=w;box.innerHTML='';
  ROWS.forEach((row,r)=>{const all=row.flat(),here=S.list.filter(o=>all.includes(o.c)).map(o=>o.ch).concat(all.map(c=>REF[c])),up=Math.max(...here.map(c=>c.cen))*k+3,dn=Math.max(...here.map(c=>c.len-c.cen))*k+4,R=document.createElement('div');R.className='krow';
   row.forEach((g,gi)=>{const G=document.createElement('div'),s=document.createElement('div');G.className='kg';G.style.flex=g.length;s.className='ks';
    for(const c of g){const b=document.createElement('button');b.className='slot';b.dataset.c=c;b.setAttribute('aria-label','Place for chromosome '+c);b.innerHTML=`<div style="height:${up+dn}px"></div>${c}`;b._up=up;b.onclick=()=>S.sel?place(S.sel,c):explain(c);s.append(b)}
@@ -342,11 +342,11 @@ function kary(){const box=$('kary'),wide=innerWidth>=1000,ROWS=wide?ROWS3:ROWS4,
  ALL.forEach(fill)}
 function fill(c){const b=document.querySelector(`.slot[data-c="${c}"]`),d=b.firstChild,here=S.list.filter(o=>o.ok&&o.c==c).sort((a,b)=>(a.d?1:0)-(b.d?1:0));d.innerHTML='';
  let items=here.map(o=>[o.ch,1]);if(guide&&!S.done&&S.list.some(o=>!o.ok&&o.c==c)||guide&&!S.done&&!here.length){while(items.length<(c=='Y'?1:2))items.push([REF[c],.2])}
- const gap=items.length>2?1:4,W=S.kw+gap;items.forEach(([ch,op],i)=>{const s=sprite(ch,S.k,S.kw);s.style.top=b._up-ch.cen*S.k-3+'px';s.style.left=`calc(50% + ${(i-items.length/2)*W+gap/2-2}px)`;s.style.opacity=op;d.append(s)})}
+ b.style.flexGrow=items.length>2?1.5:1;const kg=b.closest('.kg');kg.style.flexGrow=[...kg.querySelectorAll('.slot')].reduce((t,x)=>t+(+x.style.flexGrow||1),0);const gap=items.length>2?1:4,W=S.kw+gap;items.forEach(([ch,op],i)=>{const s=sprite(ch,S.k,S.kw);s.style.top=b._up-ch.cen*S.k-3+'px';s.style.left=`calc(50% + ${(i-items.length/2)*W+gap/2-2}px)`;s.style.opacity=op;d.append(s)})}
 function progress(){const n=S.list.length,k=S.list.filter(o=>o.ok).length;$('bar').style.width=k/n*100+'%';$('count').textContent=k<n?`${n-k} left to sort`:'All sorted. Compare each pair, then answer part 3.';if(k==n&&!S.done)finish()}
 function select(o){if(S.sel)S.sel.el.classList.remove('sel');S.sel=o;S.hl=0;const m=$('mag');m.innerHTML='';for(const b of $('pad').children)b.disabled=!o;$('hint').disabled=!o;
  if(!o){m.innerHTML='<p class="small" style="text-align:center">Nothing selected</p>';$('pt').textContent='Click a chromosome first';return}
- o.el.classList.add('sel');m.append(sprite(o.ch,Math.min(.95,176/o.ch.len*1.15),24));$('pt').textContent='Which chromosome is this?'}
+ o.el.classList.add('sel');const mk=Math.min(.95,202/o.ch.len);m.append(sprite(o.ch,mk,mk*FAT));$('pt').textContent='Which chromosome is this?'}
 function drag(e,o){if(o.ok)return;e.preventDefault();o.el.focus({preventScroll:true});select(o);$('msg').textContent='Look at its size, its centromere and its bands. Then choose a number.';
  const x0=e.clientX,y0=e.clientY;let gh=null,sl=null;
  const mv=v=>{if(!gh&&Math.hypot(v.clientX-x0,v.clientY-y0)<6)return;if(!gh){gh=sprite(o.ch,S.k,S.kw);gh.className='ghost';document.body.append(gh);o.el.style.opacity=.3}
