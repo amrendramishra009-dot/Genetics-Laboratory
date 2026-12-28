@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Recognise Each Human Chromosome</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f3f6fa;color:#14213a;font:12px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{max-width:794px;margin:12px auto;padding:0 12px;display:flex;gap:10px;font-size:15px;align-items:center}
+.bar button,.bar a{font:inherit;padding:7px 14px;border-radius:8px;border:1px solid #0f766e;background:#0f766e;color:#fff;cursor:pointer;text-decoration:none}.bar a{background:#fff;color:#0f766e}
+#pg{background:#fff;width:794px;max-width:100%;margin:0 auto 20px;padding:26px 30px}
+h1{font-size:20px;line-height:1.2}h2{font-size:12.5px;color:#0f766e;margin:9px 0 3px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:7px}.st div{background:#e9eff6;border-radius:6px;padding:6px 8px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.c{display:flex;gap:7px;border:1px solid #c2cddb;border-radius:6px;padding:5px 6px;break-inside:avoid}
+.c>canvas{flex:none;align-self:center}.c b{font-size:14px}.c i{font-style:normal;font-size:9.5px;color:#46556b;margin-left:4px}
+.c p{font-size:11.5px;line-height:1.3}
+.l{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px}
+footer{margin-top:7px;border-top:1px solid #c2cddb;padding-top:4px;font-size:9.5px;color:#46556b;display:flex;justify-content:space-between;gap:12px}
+@media screen and (max-width:760px){#pg{padding:14px}body{font-size:14px}.g{grid-template-columns:1fr 1fr}.st,.l{grid-template-columns:1fr}.c p{font-size:13px}.c i{font-size:12px;display:block;margin:0}footer{display:block;font-size:12px}h2{font-size:16px}}
+@media print{body{background:#fff}.bar{display:none}#pg{margin:0;width:210mm;height:296mm;overflow:hidden}}
+</style></head><body>
+<div class="bar"><button onclick="print()">Print</button><a href="karyotyping.html">Practise in the lab</a></div>
+<div id="pg">
+<h1>How to Recognise Each Human Chromosome</h1>
+<div class="st"><div><b>1. Size.</b> Is it large, medium or small? This gives you the group.</div><div><b>2. Centromere.</b> Is it in the middle, off-centre or near one end? Keep the short arm (p) on top.</div><div><b>3. Bands.</b> Look for one landmark: a dark band, a light area or a grey block.</div></div>
+<h2>One clue for each chromosome (all drawn to the same scale)</h2>
+<div class="g" id="g"></div>
+<h2>Easily confused: how to decide</h2>
+<div class="l" id="l"></div>
+<footer><span>G-bands drawn from GRCh38 positions (UCSC Genome Browser). Real chromosomes vary. For teaching only.</span><span>© 2026 Dr. Amrendra Mishra, GITAM University</span></footer>
+</div>
+<script>
+const BD={1:'p36n23a30n18a20n34b34n42a35n40p35a23n24a20p34n53a41n26p33c39p32n54b29n23p31b77n8d151p22n35c36n28p21c50n25d49p13n45b43n17p12b32p11n13e17q11e17q12v181q21n43b31n45q22b15q23n25b14n50q24b17n37c21q25n31b42n55q31d50n30d49q32n84a42n31q41d95q42n5a24n37b41n18q43c71q44n55',
+2:'p25n44b25n51p24c45n25c48p23n39a21n20p22c45n20b32p21n60p16d51n21d63p15n29p14b45p13n29b20n15p12d83p11n87e21q11e21n61q12b32n14a20q13n35q14b59n35b75q21n26a26n18q22d54n19d45q23n11a6n44q24c49n40c60q31n82b26n24q32c64n26c55q33n59b16n41q34d63q35n62q36c36n9d49q37n46b17n58',
+3:'p26b28n12b41p25n35a16n31p24d75n25c45p23n12p22b44n29c43p21n5b1n64a17n21p14b42n52b59p13n44p12c57n37c36p11n7e31q11e31v46q12n17a9n19q13c34n17b34n21c39n17c29q21n19a20n34q22a45n20a30q23n41q24d61q25n31b30n20b20n17q26d69n33c48n33c37q27n18a15n19q28c44q29n57',
+4:'p16n45a15n53p15b37n27c36n64d81p14n54p13b34p12n36p11e18q11e18q12n67q13d70n39c59q21n27b35n17a28n11q22c57n14c37q23n22q24b66q25n65q26c67q27n29q28b51n22d84q31n21a53n16a27n44q32d62n28d56q33n18q34c44n12d57q35n39a40',
+5:'p15n44a19n36b51n34p14d49n13d43p13n49a46n41p12b36p11e27q11e26n82q12c40n3c35q13n17b49n36q14b45n14d95q15n59q21d45n17d51q22n20b16n21q23d62n58d33q31n57a32n50q32c53q33n29b30n42q34d85q35n43a38n44',
+6:'p25n23a19n29p24b35n10a18p23n18p22c100n19b34p21n16a14n31a39n57p12d56n12d42p11n13e13q11e28n1q12d65q13n60q14b80n10b31q15n52q16d64n11d50q21n92q22c37n2d77n10c32q23n9b38n36q24c39n29c34q25n36b31n54q26b35q27n67',
+7:'p22n28a17n27p21d65n28d44p15n46b24n9p14c61n22c62p13n21p12c36n15c34p11n42e20q11e20n54b52n52q21d88n18c30n18c51q22n58b7n29q31c72n27c37n27c34q32n21a12n21q33b56q34n49q35c48q36n46a24n41',
+8:'p23n23c40n65p22d64p21n43b40n15p12c77p11n18a14n33e20q11e20n41c4n29q12b60n7b38q13n20b25n24q21d26n1c88n24d64q22n56a26n46q23c44n16d56q24n16b32n48b41n50c35n62',
+9:'p24n22a24n44p23c52p22n24a19n14p21d57n24d52p13n31a16n11p12b10p11n22e8q11e25q12v160q13n35q21a43n20b53n19b30n28b35q22n14a20n27a26n33q31d56n31a36q32n28q33c49n33a44q34n31a5n20a14n39',
+10:'p15n30a8n28p14c56p13n51p12c10n1c39n20b50p11n18a31n38e18q11e18n39a31n25q21d83n34d60q22n43b28n44q23d58n16c34n12b30q24n22b26n11a19n9q25d61n30c42q26n26b15n43b31n50',
+11:'p15n28b89n21b31n51p14d42n10c38p13n54p12d70p11n54c22e24q11e24q12c43n18a17q13n25a26n18b50n19q14d85n27d44q21n44q22d49n7d76q23n21b19n67q24b27n39b30q25n42',
+12:'p13n32a21n47c26n20p12d52n13d52p11n13b29n27e23q11e23q12d82q13n27a24n34a17n15q14c50n20b26q15n38q21c42n46d64n23d36q22n36q23c54n23b51q24n27a6n20b25n13b26n51b33n46',
+13:'p13v46p12s55p11v64e12q11e12q12n37a23n23a11n33q13b18n15c46q14n51a6n15b36n44q21d43n28c34n29d47q22n21b18n18q31d86n23d50q32n31a12n24q33d31n22d32q34n48',
+14:'p13v36p12s44p11v81e11q11e10n59q12d88q13n19b13n13q21d56n37d37q22n32a14n26q23c40n27b31q24n24b35n55q31d43n13d49q32n21a28n16b51n18b8n35',
+15:'p13v42p12s55p11v78e15q11e15n50q12b23q13n22b9n25q14c64q15n27a8n12q21c47n34c62q22n2a44n35a1n2q23a52q24n25a14n17q25b34n33b38q26n53b42n40',
+16:'p13n78b26n21b22n20p12b45n30b43p11n68e15q11e16v86q12n56b34q13n13q21d93q22n42b20n13q23c51n24b25q24n29a17n16',
+17:'p13n34b31n43p12c53p11n66e24q11e23n61q12b63q21n4a26n40a25n28q22c74q23n7c29n15q24b16n29c38q25n39a4n61',
+18:'p11n29b43n13a24n45e31q11e30n60q12d76n44c64q21n48c55n24b27n26q22d52n19a44q23n50',
+19:'p13n69a57n12a23n38p12v43p11e20q11e19q12v38q13n32a27n4a47n18a28n34a22n27a28',
+20:'p13n51p12c41n28c59p11n34a10n34e24q11e23n31a23n32q12c41q13n4a43n34c52n14b19n47',
+21:'p13v31p12s39p11v39e11q11e10n20q21d76n29c47q22n42b20n19b29n55',
+22:'p13v43p12s51p11v43e13q11e24n43a14n24q12b37n26b54q13n34b32n43b10n17',
+X:'p22n44b17n35b78n18b27n30p21d44n22d63p11n47c51n25a47n33e29q11e28n16q12b31q13n45b17n21q21d86n16d57n16c48q22n42b12n49q23c80q24n44q25d77q26n18a32n44q27c23n18d50q28n80',
+Y:'p11n3b3n97e1q11e2n18b47n25b42n28q12v306'};
+const ALL=[...Array(22).keys()].map(i=>String(i+1)).concat('X','Y');
+const GREY={n:.87,a:.68,b:.48,c:.32,d:.17,e:.45,v:.52,s:.8};
+const REF={};
+for(const c of ALL){let at=0,nm='',m;const b=[],re=/([pq]\d\d)|([nabcdevs])(\d+)/g;while(m=re.exec(BD[c])){if(m[1])nm=m[1];else{const l=m[3]/10;b.push({n:nm,s:m[2],a:at,z:at+l});at+=l}}REF[c]={b,len:at,cen:b.find(x=>x.s=='e'&&x.n[0]=='q').a}}
+const noise=(x,y)=>{const v=Math.sin(x*12.99+y*78.23)*43758.5;return v-Math.floor(v)-.5};
+/* k = pixels per Mb, w = width, bend = total curve in radians */
+function sprite(ch,k,w,bend=0){
+ const S=2,L=ch.len*k,n=Math.ceil(L*S)+1,G=new Float32Array(n),W=new Float32Array(n),h=w/2;
+ for(const b of ch.b)for(let i=Math.max(0,Math.round(b.a*k*S));i<Math.min(n,Math.round(b.z*k*S)+1);i++){G[i]=GREY[b.s];W[i]=b.s=='s'?.55:1}
+ const sm=(A,r)=>{const o=A.slice();for(let i=0;i<n;i++){let s=0,t=0;for(let j=-r;j<=r;j++){const q=i+j;if(q<0||q>=n)continue;const e=Math.exp(-2*(j/r)**2);s+=o[q]*e;t+=e}A[i]=s/t}};
+ sm(G,Math.max(1,Math.round(w*.16*S/2+k)));sm(W,Math.max(1,Math.round(w*.1*S)));
+ const ab=Math.abs(bend),R=ab>.02?L/ab:0,sag=R?R*(1-Math.cos(ab/2)):0,cw=Math.ceil(w+4+sag),chh=Math.ceil(L+6),c=document.createElement('canvas');
+ c.width=cw*S;c.height=chh*S;c.style.width=cw+'px';c.style.height=chh+'px';c._w=cw;c._h=chh;
+ const x2=c.getContext('2d'),im=x2.createImageData(cw*S,chh*S),D=im.data,cen=ch.cen*k;
+ for(let py=0;py<chh*S;py++)for(let px=0;px<cw*S;px++){
+  let x=(px+.5)/S-cw/2,y=(py+.5)/S-chh/2,t,s;if(bend<0)x=-x;
+  if(R){x-=sag/2;t=Math.hypot(x+R,y)-R;s=Math.atan2(y,x+R)*R+L/2}else{t=x;s=y+L/2}
+  if(s<0||s>L)continue;
+  const i=Math.min(n-1,Math.round(s*S)),e=Math.min(s,L-s),rd=h*.75;
+  let half=h*W[i]*(1-.42*Math.exp(-(((s-cen)/(w*.24))**2)));if(e<rd)half*=Math.sqrt(1-((rd-e)/rd)**2);
+  const a=Math.min(1,Math.max(0,(half-Math.abs(t))*S*.8+.35));if(a<=0)continue;
+  let v=G[i]+.09*Math.max(0,1-Math.abs(t)/(w*.09))+.1*(Math.abs(t)/h)**4+noise(px,py)*.045;v=Math.min(.95,Math.max(.08,v));
+  const o=(py*cw*S+px)*4;D[o]=v*245;D[o+1]=v*243;D[o+2]=Math.min(255,v*245+10);D[o+3]=a*255}
+ x2.putImageData(im,0,0);return c}
+
+
+const T={1:['A · middle','Largest. Top of p is light. Grey block just below the centromere.'],
+2:['A · off-centre','Almost as long as 1, but p is shorter than q. Many bands all along.'],
+3:['A · middle','Two arms look alike, each with a light area near its middle.'],
+4:['B · short p','Long q arm, fairly evenly dark. No strong landmark.'],
+5:['B · short p','Wide group of dark bands in the middle of q.'],
+6:['C · off-centre','Light “window” in p, above a dark area near the centromere.'],
+7:['C · off-centre','Dark band near the top of p. Two strong dark bands in q.'],
+8:['C · off-centre','Two dark bands in p. One strong band low in q.'],
+9:['C · off-centre','Plain grey area below the centromere. One clear dark band low in q.'],
+10:['C · off-centre','Three dark bands in q. The top one is the darkest.'],
+11:['C · off-centre','Light area below the centromere, then a large dark area in q.'],
+12:['C · off-centre','Dark band beside the centromere. Lower part of q is light.'],
+13:['D · near end','Darkest bands are in the lower half of q.'],
+14:['D · near end','One dark area at the top of q, one dark band near the bottom.'],
+15:['D · near end','Upper half of q is darker; lower half is lighter.'],
+16:['E · near middle','Grey block below the centromere, then one strong dark band in q.'],
+17:['E · off-centre','Light below the centromere. Dark area low in q.'],
+18:['E · short p','Two dark bands in q: one high, one near the end.'],
+19:['F · middle','The palest. Grey only around the centromere.'],
+20:['F · middle','Dark area in p. The q arm looks lighter.'],
+21:['G · near end','Smallest. One strong dark band high in q.'],
+22:['G · near end','Small and mostly light. Only faint grey in q.'],
+X:['C · off-centre','One main dark band in the middle of each arm.'],
+Y:['G · near end','No satellites. Lower q is one solid grey block.']};
+for(const c of ALL){const d=document.createElement('div');d.className='c';d.append(sprite(REF[c],.58,19));const t=document.createElement('div');t.innerHTML=`<b>${c}</b><i>${T[c][0]}</i><p>${T[c][1]}</p>`;d.append(t);document.getElementById('g').append(d)}
+document.getElementById('l').innerHTML=[['4 or 5?','5 has a clear dark centre in q; 4 is more even.'],['11 or 12?','Below the centromere, 11 is light; 12 has a dark band.'],['13, 14 or 15?','Dark low = 13. Dark high and low = 14. Dark high only = 15.'],['17 or 18?','Just below the centromere, 17 is light; 18 soon has a dark band.'],['19 or 20?','19 is pale at both ends; 20 has dark bands in p.'],['21 or 22?','21 has a strong dark band; 22 does not.'],['X or 7?','X: one main band in each arm. 7: two strong bands in q.'],['Y or 22?','Y has no satellites and a solid grey lower end.']].map(x=>`<div><b>${x[0]}</b> ${x[1]}</div>`).join('');
+</script></body></html>
