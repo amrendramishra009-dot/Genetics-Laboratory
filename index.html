@@ -6,24 +6,117 @@
 <title>Genetics Laboratory: Interactive Labs</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#f3f6fa;color:#14213a;font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px}
-main,footer{max-width:760px;margin:0 auto}
-h1{font-size:1.6rem}p{color:#46556b}
-a{display:block;margin-top:16px;padding:18px;background:#fff;border:1px solid #c2cddb;border-radius:12px;color:inherit;text-decoration:none}
-a:hover{border-color:#0f766e}a:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
-h2{font-size:1.15rem;color:#0f766e}
-footer{margin-top:32px;padding-top:12px;border-top:1px solid #c2cddb;text-align:center;font-size:.9rem;color:#46556b}
+body{background:#f3f6fa;color:#14213a;font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+main,footer,.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:#e3f2f1;border-bottom:1px solid #b9d9d6;padding:40px 0 0;overflow:hidden}
+h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:#33475f;font-size:1.08rem;max-width:60ch;margin-top:12px}
+:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+#cv{display:block;width:100%;height:270px}
+.c canvas{display:block;width:100%;height:auto;aspect-ratio:320/150}
+h2{font-size:1.35rem;margin:40px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.c{display:flex;flex-direction:column;background:#fff;border:1px solid #c2cddb;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.c:hover{border-color:#0f766e;transform:translateY(-3px)}
+.c svg{display:block;width:100%;height:auto;aspect-ratio:320/150;padding:0}
+.c>span{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:16px 18px 18px}.c b{display:block;font-size:1.12rem;line-height:1.35;color:#0f766e;margin-bottom:6px}.c i{display:block;font-style:normal;color:#46556b}
+.c small{display:block;font-size:.9rem;color:#14213a;margin:10px 0 14px}
+.c em{display:inline-block;margin-top:auto;font-style:normal;font-weight:600;color:#fff;background:#0f766e;border-radius:8px;padding:8px 14px}
+footer{margin-top:44px;padding:14px 20px 28px;border-top:1px solid #c2cddb;text-align:center;font-size:.9rem;color:#46556b}
+@media(max-width:780px){#cv{height:300px}}
+@media(max-width:600px){.hero{padding-top:28px}.in,main{padding:0 12px}#cv{height:300px}}
+@media(prefers-reduced-motion:reduce){.c{transition:none}.c:hover{transform:none}}
 </style>
 </head>
 <body>
+<header class="hero"><div class="in">
+<h1>Genetics Laboratory</h1>
+<p>Prepare chromosomes from a blood sample, learn to recognise each one, and build a human karyotype.</p>
+</div>
+<canvas id="cv" role="img" aria-label="Illustration: banded human chromosomes 1 to 22, X and Y move from a scattered group into order"></canvas>
+</header>
 <main>
-<h1>Genetics Laboratory: Interactive Labs</h1>
-<p>Choose an experiment to begin.</p>
-<!-- To add an experiment: upload its page, copy the line below, and change the file name, title and description -->
-<a href="karyotype_preparation.html"><h2>How a Karyotype Is Prepared</h2><p>Follow a blood sample from the tube to the banded slide in nine animated steps, and see how common mistakes change the result</p></a>
-<a href="karyotyping.html"><h2>Human Karyotyping</h2><p>Sort the chromosomes of a cell, build the karyotype and work out the result in 13 teaching cases</p></a>
-<a href="chromosome_guide.html"><h2>How to Recognise Each Chromosome</h2><p>A one-page guide with a picture and a clue for every chromosome, ready to print</p></a>
+<h2>Choose an experiment</h2>
+<div class="cards">
+<!-- To add an experiment: upload its page, copy one card (from <a class="c" to </a>), and change the file name, picture, title and description -->
+<a class="c" href="karyotype_preparation.html"><svg viewBox="0 0 320 150" style="background:#fdecec" aria-hidden="true"><path d="M44 34h32v76a16 16 0 0 1-32 0z" fill="#fff"/><path d="M44 58h32v52a16 16 0 0 1-32 0z" fill="#c62f3b"/><path d="M44 34h32v76a16 16 0 0 1-32 0z" fill="none" stroke="#64748b" stroke-width="3"/><rect x="39" y="20" width="42" height="17" rx="4" fill="#2f9e5b"/><path d="M91 75h20m-7-6 7 6-7 6" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="74" r="38" fill="#fdf4e7" stroke="#d18b4a" stroke-width="3"/><path transform="translate(150 62) rotate(20) scale(1)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path transform="translate(172 56) rotate(-40) scale(0.8)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path transform="translate(164 80) rotate(70) scale(0.9)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path transform="translate(146 88) rotate(-15) scale(0.7)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path transform="translate(184 78) rotate(10) scale(0.7)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M212 75h20m-7-6 7 6-7 6" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="243" y="22" width="56" height="106" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/><path d="M245 108h52v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2z" fill="#cbd5e1"/><path transform="translate(262 66) rotate(20) scale(0.6)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path transform="translate(276 60) rotate(-50) scale(0.5)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path transform="translate(272 78) rotate(80) scale(0.55)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path transform="translate(258 82) rotate(0) scale(0.45)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path transform="translate(286 74) rotate(30) scale(0.45)" d="M-4-11Q0 0-4 12M4-11Q0 0 4 12" stroke="#6b3fa0" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg><span><b>How a Karyotype Is Prepared</b><i>Follow a blood sample from the tube to the banded slide, and see how common mistakes change the result.</i><small>Nine animated steps · reagent table · quiz</small><em>Start the experiment</em></span></a>
+<a class="c" href="karyotyping.html"><canvas id="k1" style="background:#efecfb" aria-hidden="true"></canvas><span><b>Human Karyotyping</b><i>Sort the chromosomes of a cell, build the karyotype and work out the result.</i><small>13 teaching cases · hints · quiz</small><em>Start the experiment</em></span></a>
+<a class="c" href="chromosome_guide.html"><canvas id="k2" style="background:#e5f4ea" aria-hidden="true"></canvas><span><b>How to Recognise Each Chromosome</b><i>A picture and a clue for every chromosome, on one page.</i><small>24 chromosomes · ready to print</small><em>Open the guide</em></span></a>
+</div>
 </main>
-<footer>© 2026 Dr. Amrendra Mishra, GITAM University</footer>
+<footer>G-bands drawn from GRCh38 positions (UCSC Genome Browser).<br>© 2026 Dr. Amrendra Mishra, GITAM University</footer>
+<script>
+const BD={1:'p36n23a30n18a20n34b34n42a35n40p35a23n24a20p34n53a41n26p33c39p32n54b29n23p31b77n8d151p22n35c36n28p21c50n25d49p13n45b43n17p12b32p11n13e17q11e17q12v181q21n43b31n45q22b15q23n25b14n50q24b17n37c21q25n31b42n55q31d50n30d49q32n84a42n31q41d95q42n5a24n37b41n18q43c71q44n55',
+2:'p25n44b25n51p24c45n25c48p23n39a21n20p22c45n20b32p21n60p16d51n21d63p15n29p14b45p13n29b20n15p12d83p11n87e21q11e21n61q12b32n14a20q13n35q14b59n35b75q21n26a26n18q22d54n19d45q23n11a6n44q24c49n40c60q31n82b26n24q32c64n26c55q33n59b16n41q34d63q35n62q36c36n9d49q37n46b17n58',
+3:'p26b28n12b41p25n35a16n31p24d75n25c45p23n12p22b44n29c43p21n5b1n64a17n21p14b42n52b59p13n44p12c57n37c36p11n7e31q11e31v46q12n17a9n19q13c34n17b34n21c39n17c29q21n19a20n34q22a45n20a30q23n41q24d61q25n31b30n20b20n17q26d69n33c48n33c37q27n18a15n19q28c44q29n57',
+4:'p16n45a15n53p15b37n27c36n64d81p14n54p13b34p12n36p11e18q11e18q12n67q13d70n39c59q21n27b35n17a28n11q22c57n14c37q23n22q24b66q25n65q26c67q27n29q28b51n22d84q31n21a53n16a27n44q32d62n28d56q33n18q34c44n12d57q35n39a40',
+5:'p15n44a19n36b51n34p14d49n13d43p13n49a46n41p12b36p11e27q11e26n82q12c40n3c35q13n17b49n36q14b45n14d95q15n59q21d45n17d51q22n20b16n21q23d62n58d33q31n57a32n50q32c53q33n29b30n42q34d85q35n43a38n44',
+6:'p25n23a19n29p24b35n10a18p23n18p22c100n19b34p21n16a14n31a39n57p12d56n12d42p11n13e13q11e28n1q12d65q13n60q14b80n10b31q15n52q16d64n11d50q21n92q22c37n2d77n10c32q23n9b38n36q24c39n29c34q25n36b31n54q26b35q27n67',
+7:'p22n28a17n27p21d65n28d44p15n46b24n9p14c61n22c62p13n21p12c36n15c34p11n42e20q11e20n54b52n52q21d88n18c30n18c51q22n58b7n29q31c72n27c37n27c34q32n21a12n21q33b56q34n49q35c48q36n46a24n41',
+8:'p23n23c40n65p22d64p21n43b40n15p12c77p11n18a14n33e20q11e20n41c4n29q12b60n7b38q13n20b25n24q21d26n1c88n24d64q22n56a26n46q23c44n16d56q24n16b32n48b41n50c35n62',
+9:'p24n22a24n44p23c52p22n24a19n14p21d57n24d52p13n31a16n11p12b10p11n22e8q11e25q12v160q13n35q21a43n20b53n19b30n28b35q22n14a20n27a26n33q31d56n31a36q32n28q33c49n33a44q34n31a5n20a14n39',
+10:'p15n30a8n28p14c56p13n51p12c10n1c39n20b50p11n18a31n38e18q11e18n39a31n25q21d83n34d60q22n43b28n44q23d58n16c34n12b30q24n22b26n11a19n9q25d61n30c42q26n26b15n43b31n50',
+11:'p15n28b89n21b31n51p14d42n10c38p13n54p12d70p11n54c22e24q11e24q12c43n18a17q13n25a26n18b50n19q14d85n27d44q21n44q22d49n7d76q23n21b19n67q24b27n39b30q25n42',
+12:'p13n32a21n47c26n20p12d52n13d52p11n13b29n27e23q11e23q12d82q13n27a24n34a17n15q14c50n20b26q15n38q21c42n46d64n23d36q22n36q23c54n23b51q24n27a6n20b25n13b26n51b33n46',
+13:'p13v46p12s55p11v64e12q11e12q12n37a23n23a11n33q13b18n15c46q14n51a6n15b36n44q21d43n28c34n29d47q22n21b18n18q31d86n23d50q32n31a12n24q33d31n22d32q34n48',
+14:'p13v36p12s44p11v81e11q11e10n59q12d88q13n19b13n13q21d56n37d37q22n32a14n26q23c40n27b31q24n24b35n55q31d43n13d49q32n21a28n16b51n18b8n35',
+15:'p13v42p12s55p11v78e15q11e15n50q12b23q13n22b9n25q14c64q15n27a8n12q21c47n34c62q22n2a44n35a1n2q23a52q24n25a14n17q25b34n33b38q26n53b42n40',
+16:'p13n78b26n21b22n20p12b45n30b43p11n68e15q11e16v86q12n56b34q13n13q21d93q22n42b20n13q23c51n24b25q24n29a17n16',
+17:'p13n34b31n43p12c53p11n66e24q11e23n61q12b63q21n4a26n40a25n28q22c74q23n7c29n15q24b16n29c38q25n39a4n61',
+18:'p11n29b43n13a24n45e31q11e30n60q12d76n44c64q21n48c55n24b27n26q22d52n19a44q23n50',
+19:'p13n69a57n12a23n38p12v43p11e20q11e19q12v38q13n32a27n4a47n18a28n34a22n27a28',
+20:'p13n51p12c41n28c59p11n34a10n34e24q11e23n31a23n32q12c41q13n4a43n34c52n14b19n47',
+21:'p13v31p12s39p11v39e11q11e10n20q21d76n29c47q22n42b20n19b29n55',
+22:'p13v43p12s51p11v43e13q11e24n43a14n24q12b37n26b54q13n34b32n43b10n17',
+X:'p22n44b17n35b78n18b27n30p21d44n22d63p11n47c51n25a47n33e29q11e28n16q12b31q13n45b17n21q21d86n16d57n16c48q22n42b12n49q23c80q24n44q25d77q26n18a32n44q27c23n18d50q28n80',
+Y:'p11n3b3n97e1q11e2n18b47n25b42n28q12v306'};
+const ALL=[...Array(22).keys()].map(i=>String(i+1)).concat('X','Y');
+const GREY={n:.87,a:.68,b:.48,c:.32,d:.17,e:.45,v:.52,s:.8};
+const REF={};
+for(const c of ALL){let at=0,nm='',m;const b=[],re=/([pq]\d\d)|([nabcdevs])(\d+)/g;while(m=re.exec(BD[c])){if(m[1])nm=m[1];else{const l=m[3]/10;b.push({n:nm,s:m[2],a:at,z:at+l});at+=l}}REF[c]={b,len:at,cen:b.find(x=>x.s=='e'&&x.n[0]=='q').a}}
+const noise=(x,y)=>{const v=Math.sin(x*12.99+y*78.23)*43758.5;return v-Math.floor(v)-.5};
+/* k = pixels per Mb, w = width, bend = total curve in radians */
+function sprite(ch,k,w,bend=0){
+ const S=2,L=ch.len*k,n=Math.ceil(L*S)+1,G=new Float32Array(n),W=new Float32Array(n),h=w/2;
+ for(const b of ch.b)for(let i=Math.max(0,Math.round(b.a*k*S));i<Math.min(n,Math.round(b.z*k*S)+1);i++){G[i]=GREY[b.s];W[i]=b.s=='s'?.55:1}
+ const sm=(A,r)=>{const o=A.slice();for(let i=0;i<n;i++){let s=0,t=0;for(let j=-r;j<=r;j++){const q=i+j;if(q<0||q>=n)continue;const e=Math.exp(-2*(j/r)**2);s+=o[q]*e;t+=e}A[i]=s/t}};
+ sm(G,Math.max(1,Math.round(w*.16*S/2+k)));sm(W,Math.max(1,Math.round(w*.1*S)));
+ const ab=Math.abs(bend),R=ab>.02?L/ab:0,sag=R?R*(1-Math.cos(ab/2)):0,cw=Math.ceil(w+4+sag),chh=Math.ceil(L+6),c=document.createElement('canvas');
+ c.width=cw*S;c.height=chh*S;c.style.width=cw+'px';c.style.height=chh+'px';c._w=cw;c._h=chh;
+ const x2=c.getContext('2d'),im=x2.createImageData(cw*S,chh*S),D=im.data,cen=ch.cen*k;
+ for(let py=0;py<chh*S;py++)for(let px=0;px<cw*S;px++){
+  let x=(px+.5)/S-cw/2,y=(py+.5)/S-chh/2,t,s;if(bend<0)x=-x;
+  if(R){x-=sag/2;t=Math.hypot(x+R,y)-R;s=Math.atan2(y,x+R)*R+L/2}else{t=x;s=y+L/2}
+  if(s<0||s>L)continue;
+  const i=Math.min(n-1,Math.round(s*S)),e=Math.min(s,L-s),rd=h*.75;
+  let half=h*W[i]*(1-.42*Math.exp(-(((s-cen)/(w*.24))**2)));if(e<rd)half*=Math.sqrt(1-((rd-e)/rd)**2);
+  const a=Math.min(1,Math.max(0,(half-Math.abs(t))*S*.8+.35));if(a<=0)continue;
+  let v=G[i]+.09*Math.max(0,1-Math.abs(t)/(w*.09))+.1*(Math.abs(t)/h)**4+noise(px,py)*.045;v=Math.min(.95,Math.max(.08,v));
+  const o=(py*cw*S+px)*4;D[o]=52+v*188;D[o+1]=24+v*206;D[o+2]=98+v*148;D[o+3]=a*255}
+ x2.putImageData(im,0,0);return c}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,FONT=' -apple-system,"Segoe UI",sans-serif',TAU=Math.PI*2;
+function fit(c){const d=Math.min(2,devicePixelRatio||1),W=c.clientWidth,H=c.clientHeight,x=c.getContext('2d');c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);return[x,W,H]}
+/* Banner: scattered chromosomes line up in order */
+const cv=document.getElementById('cv');let g,W,H,Z=[];
+const rn=i=>{const v=Math.sin(i*127.1+4.7)*43758.5;return v-Math.floor(v)},ez=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function size(){[g,W,H]=fit(cv);const two=W<760,n=two?12:24,rows=two?2:1,w0=Math.min(1080,W)-(two?24:40),st=w0/n,k=two?.43:.8,w=two?11:19;
+ Z=ALL.map((c,i)=>{const s=sprite(REF[c],k,w),r=two?Math.floor(i/12):0,cols=two?6:12,q=(i*7)%24,X=(W-w0)/2+st*(i%n+.5),base=two?[132,H-62][r]:H-44;
+  return{c,s,L:REF[c].len*k,X,base,x:(W-w0)/2+w0*((q%cols)+.5+(rn(i)-.5)*.5)/cols,y:H*(Math.floor(q/cols)+.5)/(24/cols)*.86+H*.05+(rn(i+40)-.5)*14,a:(rn(i+80)-.5)*TAU*.9}});draw(still?8:performance.now()/1000)}
+function draw(t){g.clearRect(0,0,W,H);const u=t%18;Z.forEach((z,i)=>{const p=u<12?ez((u-2-i*.07)/2.2):1-ez((u-14-i*.05)/2.2),f=1-p,x=z.x*f+z.X*p+Math.sin(t*.8+i)*3*f,y=z.y*f+(z.base-z.L/2)*p+Math.cos(t*.7+i*2)*3*f,m=.72*f+p;
+ g.save();g.translate(x,y);g.rotate((z.a+Math.sin(t*.5+i)*.08)*f);g.scale(m,m);g.drawImage(z.s,-z.s._w/2,-z.s._h/2,z.s._w,z.s._h);g.restore();
+ if(p>.9){g.globalAlpha=(p-.9)*10;g.font='700 '+(W<760?13:15)+'px'+FONT;g.textAlign='center';g.fillStyle='#14213a';g.fillText(z.c,z.X,z.base+20);g.globalAlpha=1}})}
+/* Card pictures */
+function cards(){let[c,w,h]=fit(document.getElementById('k1')),q=w/320;c.scale(q,q);const put=(n,x,b,k,wd)=>{const s=sprite(REF[n],k,wd);c.drawImage(s,x-s._w/2,b-REF[n].len*k-3,s._w,s._h)};c.textAlign='center';
+ const lab=(t,x,y)=>{c.font='700 12px'+FONT;c.fillStyle='#14213a';c.fillText(t,x,y)},ln=(x,y,X)=>{c.strokeStyle='#64748b';c.lineWidth=1.5;c.beginPath();c.moveTo(x,y);c.lineTo(X,y);c.stroke()};
+ ['1','3','6','13','18','21'].forEach((n,i)=>{const x=42+i*47.5;put(n,x-9,120,.4,13);put(n,x+9,120,.4,13);ln(x-18,124,x+18);lab(n,x,140)});
+ [c,w,h]=fit(document.getElementById('k2'));c.scale(w/320,w/320);
+ put('1',52,134,.47,19);ln(70,17,78);ln(70,134,78);c.beginPath();c.moveTo(74,17);c.lineTo(74,134);c.stroke();
+ put('9',150,134,.66,19);const y=134-(REF[9].len-REF[9].cen)*.66;ln(164,y,182);
+ put('21',258,134,1.9,26);const b=REF[21].b.find(x=>x.n=='q21'&&x.s=='d');ln(276,134-(REF[21].len-(b.a+b.z)/2)*1.9,290);
+ c.textAlign='left';lab('Size',80,80);lab('Centromere',170,y-8);c.textAlign='center';lab('Bands',258,28)
+}
+size();cards();let tm;addEventListener('resize',()=>{size();clearTimeout(tm);tm=setTimeout(cards,150)});
+if(!still)(function loop(n){draw(n/1000);requestAnimationFrame(loop)})(performance.now());
+</script>
 </body>
 </html>
